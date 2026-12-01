@@ -1,0 +1,25 @@
+{
+  "name": "hamur-showcase",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "setup": "sh scripts/setup.sh",
+    "dev": "hamur dev",
+    "build": "hamur build --mode cloudflare",
+    "start": "hamur preview",
+    "typecheck": "hamur typecheck",
+    "postinstall": "hamur typegen",
+    "deploy": "wrangler deploy --config .output/wrangler.json"
+  },
+  "dependencies": {
+    "@hamur/adapter-html": "link:@hamur/adapter-html",
+    "@hamur/seo": "link:@hamur/seo",
+    "hamur": "link:hamur"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2",
+    "wrangler": "4.169.1"
+  }
+}

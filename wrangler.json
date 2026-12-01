@@ -1,0 +1,10 @@
+{
+  "name": "hamur-showcase",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "showcase.hamur.dev",
+      "custom_domain": true
+    }
+  ]
+}
