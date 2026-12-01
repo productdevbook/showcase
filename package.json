@@ -10,7 +10,9 @@
     "start": "hamur preview",
     "typecheck": "hamur typecheck",
     "postinstall": "hamur typegen",
-    "deploy": "wrangler deploy --config .output/wrangler.json"
+    "deploy": "wrangler deploy --config .output/wrangler.json",
+    "lint": "biome check .",
+    "format": "biome check --write ."
   },
   "dependencies": {
     "@hamur/adapter-html": "link:@hamur/adapter-html",
@@ -18,6 +20,7 @@
     "hamur": "link:hamur"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@types/bun": "1.4.5",
     "typescript": "7.0.2",
     "wrangler": "4.169.1"
