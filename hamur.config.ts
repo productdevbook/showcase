@@ -1,7 +1,7 @@
-import { defineConfig } from "hamur";
-import type {} from "@hamur/seo";
-import { DESCRIPTION } from "./lib/brand.ts";
-import { THEME_SCRIPT } from "./lib/theme.ts";
+import type {} from "@hamur/seo"
+import { defineConfig } from "hamur"
+import { DESCRIPTION } from "./lib/brand.ts"
+import { THEME_SCRIPT } from "./lib/theme.ts"
 
 export default defineConfig({
   framework: "html",
@@ -30,4 +30,4 @@ export default defineConfig({
       script: [{ innerHTML: THEME_SCRIPT, key: "theme" }],
     },
   },
-});
+})

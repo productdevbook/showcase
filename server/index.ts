@@ -1,1 +1,1 @@
-export { listProjects, projectSitemap } from "./projects.ts";
+export { listProjects, projectSitemap } from "./projects.ts"

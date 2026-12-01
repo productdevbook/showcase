@@ -175,4 +175,4 @@ export const showcaseStyles = `
   .sc-add-h2 { font-size: 28px; line-height: 34px; }
   .sc-switch a { padding: 0 9px; }
 }
-`;
+`
