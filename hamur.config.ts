@@ -12,7 +12,7 @@ export default defineConfig({
     sitemap: { sources: ["/_sitemap/projects"] },
   },
   $env: {
-    cloudflare: { preset: "cloudflare" },
+    cloudflare: { preset: "cloudflare", storage: { edge: { driver: "cloudflare-cache", name: "showcase" } } },
   },
   app: {
     head: {

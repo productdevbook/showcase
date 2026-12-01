@@ -16,7 +16,10 @@ async function github<T>(path: string): Promise<T> {
   const headers: Record<string, string> = { accept: "application/vnd.github+json", "user-agent": "hamur-showcase", "x-github-api-version": "2022-11-28" };
   if (GITHUB_TOKEN) headers.authorization = `Bearer ${GITHUB_TOKEN}`;
   const response = await fetch(`${API}${path}`, { headers, signal: AbortSignal.timeout(TIMEOUT) });
-  if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${path}`);
+  if (!response.ok) {
+    const left = response.headers.get("x-ratelimit-remaining");
+    throw new Error(`GitHub answered ${response.status} for ${path}${left === null ? "" : ` (rate limit left: ${left})`}`);
+  }
   return (await response.json()) as T;
 }
 
@@ -48,9 +51,15 @@ async function fetchProjects(): Promise<Project[]> {
 }
 
 // Ten minutes fresh, then served stale while one request refreshes it; a refresh that fails keeps the entry, so the last good list stays.
-const readProjects = defineCachedFunction((_event: HamurEvent) => fetchProjects(), {
+// On Cloudflare `edge` is the data center's Cache API, so a new isolate starts from the last good list instead of asking GitHub,
+// whose unauthenticated limit the shared Workers addresses often use up.
+const readProjects = defineCachedFunction(async function readProjects(_event: HamurEvent) {
+  return fetchProjects();
+}, {
   maxAge: 600,
   swr: true,
+  base: ["cache", "edge"],
+  integrity: "projects-1",
   getKey: () => `issue-${ISSUE}`,
 });
 
