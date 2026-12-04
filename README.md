@@ -20,10 +20,8 @@ Routes: `/` (the gallery; `?kind=`, `?lib=` and `?q=` filter it), `/p/<slug>` (o
 
 ## Run
 
-Hamur is not on npm yet, so the app links it from a framework checkout in `../cati` (or `HAMUR_DIR`).
-
 ```sh
-bun run setup     # link Hamur and install
+bun install
 bun run dev       # http://localhost:3000
 ```
 
