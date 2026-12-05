@@ -14,9 +14,9 @@
     "format": "biome check --write ."
   },
   "dependencies": {
-    "@hamur/adapter-html": "0.0.2",
-    "@hamur/seo": "0.0.2",
-    "hamur": "0.0.2"
+    "@hamur/adapter-html": "0.0.4",
+    "@hamur/seo": "0.0.4",
+    "hamur": "0.0.4"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
