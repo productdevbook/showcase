@@ -8,6 +8,16 @@
 
 A gallery of apps, sites and components built with the [Hamur](https://github.com/productdevbook/hamur) framework and Hamur UI. It is itself a Hamur app on the plain HTML adapter, server-rendered on a Cloudflare Worker.
 
+## On the site
+
+| Project | Live | Source | Library |
+| --- | --- | --- | --- |
+| Fumadocs on Hamur | [fumadocs.hamur.dev](https://fumadocs.hamur.dev) | [fumadocs-demo](https://github.com/productdevbook/fumadocs-demo) | React |
+| Hamur Books | [books.hamur.dev](https://books.hamur.dev) | [books](https://github.com/productdevbook/books) | React |
+| Hamur Movies | [hamur-movies.srvrun.workers.dev](https://hamur-movies.srvrun.workers.dev) | [movies](https://github.com/productdevbook/movies) | Vue |
+
+The site reads this list from the pinned issue, so a new entry there shows up without a change here.
+
 ## Add your project
 
 Post one comment on the pinned issue [productdevbook/hamur#9](https://github.com/productdevbook/hamur/issues/9), following the template there: a `### Name` heading, a sentence or two, a screenshot, and the `URL`, `Source`, `Uses`, `Library` and `Deploy` fields. Once a maintainer reacts 👍, the comment is a card on the site.
