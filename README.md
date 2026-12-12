@@ -16,7 +16,7 @@ A gallery of apps, sites and components built with the [Hamur](https://github.co
 | Hamur Books | [books.hamur.dev](https://books.hamur.dev) | [books](https://github.com/productdevbook/books) | React |
 | Hamur Movies | [hamur-movies.srvrun.workers.dev](https://hamur-movies.srvrun.workers.dev) | [movies](https://github.com/productdevbook/movies) | Vue |
 
-The site reads this list from the pinned issue, so a new entry there shows up without a change here.
+The list is read from the pinned issue when the site is built, so a new entry shows up after the next build and deploy (see Refresh).
 
 ## Add your project
 
@@ -24,7 +24,7 @@ Post one comment on the pinned issue [productdevbook/hamur#9](https://github.com
 
 ## How it works
 
-`server/projects.ts` reads the comments of issue #9 from the GitHub REST API and keeps the checked ones: a comment the maintainer wrote, or one the maintainer reacted 👍 on. `server/parse.ts` reads each comment against the template; a comment that does not follow it is left out. The list is cached for ten minutes and then served stale while one request refreshes it, so a failed refresh keeps the last good list. The cache is kept per data center, so a data center with no list yet asks GitHub on its first request. Without `GITHUB_TOKEN` that request shares GitHub's unauthenticated limit of 60 an hour with every Worker on the same outgoing address, which is often used up: the page then shows no projects. Local development works without it; the deployed Worker needs it.
+`server/read-issue.ts` is a Bun macro: during `bun run build` it reads the comments of issue #9 from the GitHub REST API, unauthenticated, and keeps the checked ones: a comment the maintainer wrote, or one the maintainer reacted 👍 on. `server/parse.ts` reads each comment against the template; a comment that does not follow it is left out. The result is written into the server bundle, so the deployed Worker makes no request to GitHub and needs no token. If GitHub cannot be read, or no project is checked, the build fails with a message and nothing is built.
 
 Routes: `/` (the gallery; `?kind=`, `?lib=` and `?q=` filter it), `/p/<slug>` (one project), `/submit` (how to add yours), and `/robots.txt` and `/sitemap.xml` from `@hamur/seo`.
 
@@ -38,12 +38,15 @@ bun run dev       # http://localhost:3000
 ## Deploy
 
 ```sh
-bun run build                                   # hamur build --mode cloudflare
-bunx wrangler secret put GITHUB_TOKEN --name hamur-showcase   # needed in production
+bun run build                                   # reads the issue, then hamur build --mode cloudflare
 bunx wrangler deploy --config .output/wrangler.json
 ```
 
 `wrangler.json` names the Worker `hamur-showcase` and serves it on `showcase.hamur.dev`.
+
+## Refresh
+
+When projects change on the issue, run `bun run build`, then `bun run deploy`. The list is fixed at build time, so nothing changes on the site until then.
 
 ## License
 

@@ -113,7 +113,7 @@ function stats(projects: Project[]): string {
   return `<dl class="sc-stats">${stat(String(projects.length), "projects on the showcase")}${stat(String(libraries), "UI libraries in use")}${stat(String(deploys), "deploy targets")}${stat("1 comment", "to add yours", false)}</dl>`
 }
 
-function projectsSection({ projects, failed }: ProjectList, filters: Filters): string {
+function projectsSection({ projects }: ProjectList, filters: Filters): string {
   const ofKind = (project: Project) => filters.kind === "all" || project.uses.includes(filters.kind)
   const shown = projects.filter((project) => ofKind(project) && (!filters.lib || project.library === filters.lib))
   const visible = shown.filter((project) => matchesSearch(searchText(project), filters.q)).length
@@ -136,9 +136,6 @@ function projectsSection({ projects, failed }: ProjectList, filters: Filters): s
     )
   }).join("")
 
-  const failure = failed
-    ? `<p class="sc-note sc-note-top" role="status">The project list could not be read from GitHub just now, and this server has no earlier copy. The projects are on <a href="${ISSUE_URL}" rel="noreferrer">issue #9</a>; this page tries again on the next visit.</p>`
-    : ""
   return `<section id="projects" class="sc-projects" aria-labelledby="sc-projects">
   <div class="sc-projects-head">
     <div>
@@ -148,9 +145,8 @@ function projectsSection({ projects, failed }: ProjectList, filters: Filters): s
     <div role="group" aria-label="Built with" class="sc-seg">${kinds}</div>
   </div>
   <div role="group" aria-label="Library" class="sc-chips">${libs}</div>
-  ${failure}
   <ul class="sc-grid">${shown.map((project) => card(project, !matchesSearch(searchText(project), filters.q))).join("")}${addCard()}</ul>
-  <p class="sc-note" data-empty${visible || failed ? " hidden" : ""}>Nothing here yet for this filter. Built something with it? ${Link({ to: "/submit", children: "Be the first to add it." })}</p>
+  <p class="sc-note" data-empty${visible ? " hidden" : ""}>Nothing here yet for this filter. Built something with it? ${Link({ to: "/submit", children: "Be the first to add it." })}</p>
 </section>`
 }
 
