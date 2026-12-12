@@ -61,8 +61,8 @@ async function fetchProjects(): Promise<Project[]> {
 }
 
 // Ten minutes fresh, then served stale while one request refreshes it; a refresh that fails keeps the entry, so the last good list stays.
-// On Cloudflare `edge` is the data center's Cache API, so a new isolate starts from the last good list instead of asking GitHub,
-// whose unauthenticated limit the shared Workers addresses often use up.
+// On Cloudflare `edge` is the data center's Cache API: a new isolate starts from the list its data center already holds, but a data
+// center with none asks GitHub, whose unauthenticated limit the shared Workers addresses often use up, so production needs GITHUB_TOKEN.
 async function issueProjects(_event: HamurEvent): Promise<Project[]> {
   return fetchProjects()
 }

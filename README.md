@@ -24,7 +24,7 @@ Post one comment on the pinned issue [productdevbook/hamur#9](https://github.com
 
 ## How it works
 
-`server/projects.ts` reads the comments of issue #9 from the GitHub REST API and keeps the checked ones: a comment the maintainer wrote, or one the maintainer reacted 👍 on. `server/parse.ts` reads each comment against the template; a comment that does not follow it is left out. The list is cached for ten minutes and then served stale while one request refreshes it, so a failed refresh keeps the last good list. `GITHUB_TOKEN`, when set, raises GitHub's rate limit; the site works without it.
+`server/projects.ts` reads the comments of issue #9 from the GitHub REST API and keeps the checked ones: a comment the maintainer wrote, or one the maintainer reacted 👍 on. `server/parse.ts` reads each comment against the template; a comment that does not follow it is left out. The list is cached for ten minutes and then served stale while one request refreshes it, so a failed refresh keeps the last good list. The cache is kept per data center, so a data center with no list yet asks GitHub on its first request. Without `GITHUB_TOKEN` that request shares GitHub's unauthenticated limit of 60 an hour with every Worker on the same outgoing address, which is often used up: the page then shows no projects. Local development works without it; the deployed Worker needs it.
 
 Routes: `/` (the gallery; `?kind=`, `?lib=` and `?q=` filter it), `/p/<slug>` (one project), `/submit` (how to add yours), and `/robots.txt` and `/sitemap.xml` from `@hamur/seo`.
 
@@ -39,7 +39,7 @@ bun run dev       # http://localhost:3000
 
 ```sh
 bun run build                                   # hamur build --mode cloudflare
-bunx wrangler secret put GITHUB_TOKEN --name hamur-showcase   # optional
+bunx wrangler secret put GITHUB_TOKEN --name hamur-showcase   # needed in production
 bunx wrangler deploy --config .output/wrangler.json
 ```
 
