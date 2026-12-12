@@ -52,8 +52,6 @@ export interface Project {
 
 export interface ProjectList {
   projects: Project[]
-  /** True when GitHub could not be read and no earlier answer was kept. */
-  failed: boolean
 }
 
 export const ISSUE_URL = "https://github.com/productdevbook/hamur/issues/9"

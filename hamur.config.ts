@@ -1,6 +1,5 @@
 import seo from "@hamur/seo"
 import { defineConfig } from "hamur"
-import { cloudflareCache } from "hamur/storage"
 import { DESCRIPTION } from "./lib/brand.ts"
 import { THEME_SCRIPT } from "./lib/theme.ts"
 
@@ -13,7 +12,7 @@ export default defineConfig({
     sitemap: { sources: ["/_sitemap/projects"] },
   },
   $env: {
-    cloudflare: { preset: "cloudflare", storage: { edge: cloudflareCache({ name: "showcase" }) } },
+    cloudflare: { preset: "cloudflare" },
   },
   app: {
     head: {
